@@ -1,18 +1,27 @@
-import Employee from '../src/components/Employee'
-import { BrowserRouter,Routes,Route } from 'react-router-dom'
-import Create from './components/Create'
-import Update from './components/Update'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import Home from './components/Home'
+import CreateProduct from './components/CreateProduct'
+import UpdateProduct from './components/UpdateProduct'
+import Navbar from './Navbar'
+import Login from './auth/Login'
+import Register from './auth/Register'
+import ProtectedRoute from './components/ProtectedRoute'
+
 export default function App() {
-
-
-  return (          
-       <BrowserRouter>
-       <Routes>
-        <Route path='/' element={<Employee />}/>
-        <Route path='/create' element={<Create />}/>
-        <Route path='/edit/:id' element={<Update />}/>
-       </Routes>
+  return (
+    <BrowserRouter>
+      <div>
+        <Navbar />;
+        <Routes>
+          <Route path='/' element={<Home />} />
+          <Route path='/login' element={<Login />} />
+          <Route path='/register' element={<Register />} />
+          <Route path='/create' element={<ProtectedRoute><CreateProduct /></ProtectedRoute>} />
+          <Route path='/edit/:id' element={<ProtectedRoute><UpdateProduct /></ProtectedRoute>} />
+        </Routes>
+      </div>
     </BrowserRouter>
-
   )
 }
+
+
